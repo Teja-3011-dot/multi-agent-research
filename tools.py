@@ -2,6 +2,7 @@ from langchain.tools import tool
 import requests
 from bs4 import BeautifulSoup
 from tavily import TavilyClient
+import pdfplumber
 import os
 from rich import print
 from dotenv import load_dotenv
@@ -36,3 +37,17 @@ def scrape_url(url:str) -> str:
     except Exception as e:
         return f"Could not scrape URL: {str(e)}"
     
+@tool
+def extract_pdf_text(pdf_path: str) -> str:
+    """Extract and return text content from a PDF file given its file path."""
+    try:
+        text = []
+        with pdfplumber.open(pdf_path) as pdf:
+            for page in pdf.pages:
+                page_text = page.extract_text()
+                if page_text:
+                    text.append(page_text)
+        full_text = "\n\n".join(text)
+        return full_text[:5000]
+    except Exception as e:
+        return f"Could not extract PDF text: {str(e)}"
