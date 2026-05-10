@@ -2,7 +2,7 @@ from langchain.agents import create_agent
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from tools import web_search , scrape_url , extract_pdf_text
+from tools import web_search , scrape_url
 import os
 from dotenv import load_dotenv
 load_dotenv()
@@ -30,23 +30,19 @@ def build_reader_agent():
 
 #writer chain
 writer_prompt=ChatPromptTemplate.from_messages([
-    ("system", "You are an expert research writer. Write clear, structured and insightful responses."),
-    ("human", """Answer the user's question by analyzing both the PDF content and web research below.
+     ("system", "You are an expert research writer. Write clear, structured and insightful reports."),
+    ("human", """Write a detailed research report on the topic below.
 
-User Question: {question}
+Topic: {topic}
 
-PDF Content:
-{pdf_content}
+Research Gathered:
+{research}
 
-Web Research:
-{web_research}
-
-Structure your response as:
-- Direct Answer to the Question
-- Key Insights from the PDF
-- Supporting Evidence from Web Research
-- Comparison / Validation (does the web confirm or contradict the PDF?)
+Structure the report as:
+- Introduction
+- Key Findings (minimum 3 well-explained points)
 - Conclusion
+- Sources (list all URLs found in the research)
 
 Be detailed, factual and professional."""),
 ])
